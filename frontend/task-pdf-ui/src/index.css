@@ -1,0 +1,308 @@
+/* ================= RESET ================= */
+* {
+  box-sizing: border-box;
+}
+
+/* ================= PAGE BACKGROUND ================= */
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #6a7cff, #7f5bd6);
+}
+
+/* 🔥 FULL PAGE DIM BACKGROUND LOGO */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: url("/npr-logo.png");
+  background-repeat: no-repeat;
+  background-position: 40% center;
+  background-size: 97%;
+background-repeat: no-repeat;
+background-position: 40% center;
+  /* page full */
+
+  opacity: 0.12;            /* dim */
+  filter: grayscale(30%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* ================= PAGE WRAPPER ================= */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0;
+  position: relative;
+  z-index: 1;   /* 🔥 content always front */
+}
+
+
+/* ================= CARD ================= */
+.container {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.history-container {
+  width: 1000px;
+}
+
+/* ================= TITLE ================= */
+.container h2 {
+  text-align: center;
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* ================= INFO MESSAGE ================= */
+.info-text {
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ================= FILTER BAR ================= */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 120px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.filter-bar input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.4px solid #d0d4dc;
+  font-size: 13.5px;
+  background: #fafafa;
+}
+
+.filter-bar input:focus {
+  outline: none;
+  border-color: #6a7cff;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(106, 124, 255, 0.15);
+}
+
+/* ================= BUTTONS ================= */
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6a7cff, #7f5bd6);
+  color: #ffffff;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(106, 124, 255, 0.35);
+}
+
+button:disabled {
+  background: #9aa0a6;
+  cursor: not-allowed;
+}
+
+/* ================= TABLE ================= */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.history-table thead {
+  background: #f1f5f9;
+}
+
+.history-table th,
+.history-table td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.history-table th {
+  font-weight: 600;
+  color: #334155;
+}
+
+.history-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.history-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.btn-generate {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #6a7cff, #7f5bd6);
+  color: white;
+}
+
+.btn-generate:disabled {
+  background: #9aa0a6;
+}
+
+.btn-delete {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.4);
+}
+
+/* ================= SINGLE LINE DATE/TIME ================= */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .history-container {
+    width: 95%;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar button {
+    width: 100%;
+  }
+}
+/* ================= TASK FORM CARD ================= */
+.form-container {
+  width: 560px;
+  background: #ffffff;
+  padding: 32px 36px;
+  border-radius: 20px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.18);
+}
+
+/* ================= TITLE & SUBTITLE ================= */
+.form-container h2 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #1f2937;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+/* ================= ERROR MESSAGE ================= */
+.error-text {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+/* ================= FORM GROUP ================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+/* ================= INPUTS ================= */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1.4px solid #c7d2fe;
+  background: #eef4ff;   /* 🔵 screenshot light blue */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+/* ================= READ ONLY DEADLINE ================= */
+.readonly-input {
+  background: #f8fafc;
+  border: 1.5px dashed #a5b4fc;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+/* ================= BUTTON ROW ================= */
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6a7cff, #7f5bd6);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-secondary {
+  background: #818cf8;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 640px) {
+  .form-container {
+    width: 94%;
+    padding: 24px;
+  }
+}
